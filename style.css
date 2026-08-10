@@ -82,6 +82,7 @@ a:hover {
     text-decoration: underline;            
 }
 
+
 /* ============================== 3. UTILITY & HELPER CLASSES ============================== */
 /* Text Colors */
 .text-white { color: var(--white); }
@@ -588,7 +589,63 @@ a:hover {
 }
 
 /* --- Rules for Mobile Screens (Phones & Small Tablets) --- */
-@media (max-width: 850px) {
+#mobile-hub {
+    display: none;
+}
+
+.mobile-btn {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--gold, gold);
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--gold, gold);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    transition: 0.2s ease;
+}
+
+.mobile-btn:hover, .mobile-btn:active {
+    background-color: var(--gold, gold);
+    color: black;
+}
+
+/* MOBILE OVERRIDES (Screens < 768px)        */
+@media (max-width: 400px) {
+    /* 1. Hide the sidebars and the complex RPG layout */
+    .left-sidebar, 
+    .right-sidebar, 
+    #desktop-rpg-world {
+        display: none !important;
+    }
+
+    /* 2. Remove flexbox constraints so the center takes the full screen */
+    .container {
+        display: block; 
+    }
+    
+    .main-content {
+        width: 100%;
+        margin: 0;
+        padding: 30px 20px;
+        min-height: 100vh;
+        /* Optional: Add a darker background so the mobile buttons pop */
+        background-color: var(--dark-green); 
+    }
+
+    /* 3. Turn on the Mobile Hub */
+    #mobile-hub {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (min-width: 400px) and (max-width: 850px) {
     
     .mobile-nav-toggle { display: block; }
     
