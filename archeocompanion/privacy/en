@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcheoCompanion — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a; background: #fdfdfc;
+  }
+  h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; border-bottom: 1px solid #e3e3e0; padding-bottom: .3rem; }
+  .meta { color: #666; font-size: .9rem; margin-top: 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  code { background: #f0f0ee; padding: .1rem .3rem; border-radius: 3px; font-size: .9em; }
+  .callout { background: #f0f5f1; border-left: 3px solid #15803d; padding: .85rem 1rem; margin: 1.5rem 0; }
+  a { color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e6; background: #18181b; }
+    h2 { border-bottom-color: #333; }
+    .meta { color: #999; }
+    code { background: #27272a; }
+    .callout { background: #1c2620; }
+    a { color: #4ade80; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy — ArcheoCompanion</h1>
+<p class="meta">
+  Last updated: 29/08/2026 ·
+  <a href="/archeocompanion/privacy/nl">Nederlandse versie</a>
+</p>
+
+<div class="callout">
+  <strong>The short version.</strong> Your photos and your excavation data never leave your
+  phone. ArcheoCompanion has no accounts, no analytics, and no advertising. The only
+  information that can ever be sent anywhere is a crash report, and that is switched off
+  until you choose to turn it on.
+</div>
+
+<h2>Who is responsible</h2>
+<p>
+  ArcheoCompanion is developed and published by Jannes Yacef, Dworp,
+  Belgium. For anything in this policy, contact <a href="mailto:privacy@jannes.world">privacy@jannes.world</a>.
+</p>
+<p>
+  For the purposes of the General Data Protection Regulation (GDPR), the publisher is the
+  data controller for the limited processing described below.
+</p>
+
+<h2>Data that stays on your device</h2>
+<p>Almost everything the app handles is stored only on your phone:</p>
+<ul>
+  <li><strong>Photographs</strong> you take, saved to your device's normal picture storage.</li>
+  <li><strong>Field data</strong> you record — project code, werkput, vlak, feature numbers,
+      dimensions, colour, fill, inclusions, interpretation, dating and notes.</li>
+  <li><strong>CSV manifests and backup archives</strong> the app generates from that data.</li>
+  <li><strong>App settings</strong> such as your chosen theme, data-entry mode and preferences.</li>
+</ul>
+<p>
+  None of this is transmitted to the publisher or to any third party. There is no server, no
+  cloud sync and no account. Data leaves your device only when you deliberately export or
+  share it — for example by sending a CSV to a colleague or saving a backup — and in that case
+  it goes wherever you send it, not to us.
+</p>
+<p>
+  Deleting the app removes its database, settings and manifests. Photographs saved to your
+  picture storage remain, because they are yours; delete them through your gallery if you
+  want them gone.
+</p>
+
+<h2>Crash reports (optional, off by default)</h2>
+<p>
+  The app can send crash reports through <strong>Firebase Crashlytics</strong>, a service
+  provided by Google. This is <strong>disabled until you explicitly enable it</strong>. When
+  you first open the app you are asked; if you decline, or simply dismiss the question,
+  nothing is collected.
+</p>
+<p>If you turn it on, a crash sends:</p>
+<ul>
+  <li>the technical details of the error, including the stack trace;</li>
+  <li>your device model, operating system version and the app version;</li>
+  <li>basic device state at the moment of the crash, such as available memory and storage;</li>
+  <li>a randomly generated installation identifier, which is not linked to you or to any
+      account and is reset if you reinstall the app;</li>
+  <li>a small amount of context about what the app was doing: the photo type in use, the
+      data-entry mode, whether the watermark was on, which features are unlocked, and a
+      short trail of recent app events.</li>
+</ul>
+<p>
+  <strong>Project names are never sent.</strong> Where the app needs to tell two projects
+  apart in a crash report, it sends a short irreversible hash instead of the project code, so
+  reports from the same excavation can be grouped without revealing which excavation it is.
+  Your photographs, your field measurements, your notes and your file names are never
+  included.
+</p>
+<p>
+  <strong>Legal basis:</strong> your consent, under Article 6(1)(a) GDPR. You can withdraw it
+  at any time in the app under <em>Settings → Crash Reports</em>, with no effect on the
+  legality of anything processed beforehand.
+</p>
+<p>
+  <strong>Where it goes and for how long:</strong> Google processes crash reports on our
+  behalf as a data processor, on servers that may be located in the United States and other
+  countries, under Google's data processing terms and standard contractual clauses. Crash
+  data is retained for approximately 90 days and then deleted. Google's own handling of this
+  data is described at
+  <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.
+</p>
+
+<h2>Purchases</h2>
+<p>
+  Optional features can be unlocked through Google Play. Payments are handled entirely by
+  Google — the publisher never sees or stores your card details, billing address or any other
+  payment information. We receive only confirmation of which features an installation is
+  entitled to.
+</p>
+
+<h2>Permissions the app asks for</h2>
+<ul>
+  <li><strong>Camera</strong> — to take photographs. This is the app's core function.</li>
+  <li><strong>Storage</strong> — on Android 9 and older only, to save photographs into your
+      picture folders. Android 10 and newer no longer require it.</li>
+</ul>
+<p>The app requests no location, contacts, microphone or network permissions of its own.</p>
+
+<h2>What the app does not do</h2>
+<ul>
+  <li>No user accounts, sign-in or profiles.</li>
+  <li>No advertising, ad networks or advertising identifiers.</li>
+  <li>No usage analytics or behavioural tracking.</li>
+  <li>No selling or sharing of personal data with anyone, for any purpose.</li>
+  <li>No tracking across other apps or websites.</li>
+</ul>
+
+<h2>Children</h2>
+<p>
+  ArcheoCompanion is a professional tool for archaeological fieldwork. It is not directed at
+  children and is not designed to collect data from them.
+</p>
+
+<h2>Your rights</h2>
+<p>
+  Under the GDPR you have the right to access, correct, erase, restrict and object to the
+  processing of your personal data, and the right to data portability. Because your
+  excavation data never reaches us, you exercise most of these rights directly on your own
+  device: you hold the only copy and can edit or delete it at any time.
+</p>
+<p>
+  For crash reports, you can withdraw consent in the app at any time. To request deletion of
+  crash data already submitted, write to
+  <a href="mailto:privacy@jannes.world">privacy@jannes.world</a>. Note that crash reports carry no identifier
+  we can link to you, so we may need the installation identifier from your device to find
+  them.
+</p>
+<p>
+  You also have the right to lodge a complaint with the Belgian Data Protection Authority
+  (Gegevensbeschermingsautoriteit / Autorité de protection des données),
+  <a href="https://www.gegevensbeschermingsautoriteit.be">gegevensbeschermingsautoriteit.be</a>.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  If this policy changes, the revised version will be published at this address with a new
+  date at the top. Material changes affecting how your data is handled will also be announced
+  in the app.
+</p>
+
+</body>
+</html>

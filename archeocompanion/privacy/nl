@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcheoCompanion — Privacybeleid</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a; background: #fdfdfc;
+  }
+  h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; border-bottom: 1px solid #e3e3e0; padding-bottom: .3rem; }
+  .meta { color: #666; font-size: .9rem; margin-top: 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  .callout { background: #f0f5f1; border-left: 3px solid #15803d; padding: .85rem 1rem; margin: 1.5rem 0; }
+  a { color: #15803d; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e6; background: #18181b; }
+    h2 { border-bottom-color: #333; }
+    .meta { color: #999; }
+    .callout { background: #1c2620; }
+    a { color: #4ade80; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Privacybeleid — ArcheoCompanion</h1>
+<p class="meta">
+  Laatst bijgewerkt: 29/08/2026 ·
+  <a href="/archeocompanion/privacy/en">English version</a>
+</p>
+
+<div class="callout">
+  <strong>Kort samengevat.</strong> Uw foto's en uw opgravingsgegevens verlaten uw toestel
+  nooit. ArcheoCompanion werkt zonder account, zonder analytics en zonder reclame. Het enige
+  wat ooit verstuurd kan worden is een crashrapport, en dat staat uit tot u het zelf
+  inschakelt.
+</div>
+
+<h2>Wie is verantwoordelijk</h2>
+<p>
+  ArcheoCompanion wordt ontwikkeld en uitgegeven door Jannes Yacef, Dworp, België. Voor alles wat in dit beleid staat, kunt u terecht op
+  <a href="mailto:privacy@jannes.world">privacy@jannes.world</a>.
+</p>
+<p>
+  In de zin van de Algemene Verordening Gegevensbescherming (AVG/GDPR) is de uitgever de
+  verwerkingsverantwoordelijke voor de beperkte verwerking die hieronder beschreven wordt.
+</p>
+
+<h2>Gegevens die op uw toestel blijven</h2>
+<p>Vrijwel alles wat de app verwerkt, wordt uitsluitend op uw eigen toestel bewaard:</p>
+<ul>
+  <li><strong>Foto's</strong> die u neemt, opgeslagen in de gewone fotomap van uw toestel.</li>
+  <li><strong>Veldgegevens</strong> die u registreert — projectcode, werkput, vlak,
+      spoornummers, afmetingen, kleur, vulling, inclusies, interpretatie, datering en
+      opmerkingen.</li>
+  <li><strong>CSV-lijsten en back-upbestanden</strong> die de app uit die gegevens opmaakt.</li>
+  <li><strong>Instellingen</strong> zoals uw thema, invoermodus en voorkeuren.</li>
+</ul>
+<p>
+  Niets daarvan wordt naar de uitgever of naar derden verstuurd. Er is geen server, geen
+  synchronisatie in de cloud en geen account. Gegevens verlaten uw toestel enkel wanneer u ze
+  zelf uitvoert of deelt — bijvoorbeeld door een CSV naar een collega te sturen of een back-up
+  weg te schrijven — en dan gaan ze naar waar u ze stuurt, niet naar ons.
+</p>
+<p>
+  Wanneer u de app verwijdert, verdwijnen de databank, de instellingen en de CSV-lijsten.
+  Foto's in uw fotomap blijven staan, want die zijn van u; verwijder ze via uw galerij als u
+  ze weg wilt.
+</p>
+
+<h2>Crashrapporten (optioneel, standaard uitgeschakeld)</h2>
+<p>
+  De app kan crashrapporten versturen via <strong>Firebase Crashlytics</strong>, een dienst
+  van Google. Dat staat <strong>uit tot u het uitdrukkelijk inschakelt</strong>. Bij het eerste
+  gebruik wordt de vraag gesteld; weigert u, of sluit u de vraag gewoon weg, dan wordt er
+  niets verzameld.
+</p>
+<p>Schakelt u het in, dan bevat een crashrapport:</p>
+<ul>
+  <li>de technische details van de fout, inclusief de stack trace;</li>
+  <li>uw toestelmodel, de versie van uw besturingssysteem en de versie van de app;</li>
+  <li>de toestand van het toestel op het moment van de crash, zoals beschikbaar geheugen en
+      opslagruimte;</li>
+  <li>een willekeurig gegenereerde installatie-identificatie, die niet aan u of aan een
+      account gekoppeld is en die opnieuw wordt aangemaakt wanneer u de app herinstalleert;</li>
+  <li>beperkte context over wat de app aan het doen was: het fototype, de invoermodus, of het
+      watermerk aanstond, welke functies ontgrendeld zijn, en een kort spoor van recente
+      gebeurtenissen in de app.</li>
+</ul>
+<p>
+  <strong>Projectnamen worden nooit verstuurd.</strong> Waar de app twee projecten uit elkaar
+  moet houden in een crashrapport, stuurt ze in plaats van de projectcode een korte
+  onomkeerbare hash. Rapporten van dezelfde opgraving kunnen zo samen gegroepeerd worden
+  zonder dat zichtbaar wordt om welke opgraving het gaat. Uw foto's, uw metingen, uw
+  opmerkingen en uw bestandsnamen zitten er nooit in.
+</p>
+<p>
+  <strong>Rechtsgrond:</strong> uw toestemming, op grond van artikel 6, lid 1, a) AVG. U kunt
+  die op elk moment intrekken in de app via <em>Instellingen → Crash Reports</em>. Dat doet
+  geen afbreuk aan de rechtmatigheid van de verwerking vóór de intrekking.
+</p>
+<p>
+  <strong>Waar en hoe lang:</strong> Google verwerkt crashrapporten als verwerker in onze
+  opdracht, op servers die zich in de Verenigde Staten en in andere landen kunnen bevinden,
+  onder de gegevensverwerkingsvoorwaarden en de standaardcontractbepalingen van Google.
+  Crashgegevens worden ongeveer 90 dagen bewaard en daarna verwijderd. Hoe Google zelf met
+  deze gegevens omgaat, staat op
+  <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.
+</p>
+
+<h2>Aankopen</h2>
+<p>
+  Bijkomende functies kunnen via Google Play ontgrendeld worden. Betalingen verlopen volledig
+  via Google — de uitgever ziet of bewaart uw kaartgegevens, factuuradres of andere
+  betaalgegevens nooit. Wij ontvangen enkel de bevestiging welke functies een installatie mag
+  gebruiken.
+</p>
+
+<h2>Toestemmingen die de app vraagt</h2>
+<ul>
+  <li><strong>Camera</strong> — om foto's te nemen. Dat is de kernfunctie van de app.</li>
+  <li><strong>Opslag</strong> — enkel op Android 9 en ouder, om foto's in uw fotomappen te
+      kunnen bewaren. Vanaf Android 10 is dat niet meer nodig.</li>
+</ul>
+<p>
+  De app vraagt zelf geen toegang tot locatie, contacten, microfoon of netwerk.
+</p>
+
+<h2>Wat de app niet doet</h2>
+<ul>
+  <li>Geen accounts, aanmeldingen of profielen.</li>
+  <li>Geen reclame, advertentienetwerken of advertentie-identificatoren.</li>
+  <li>Geen gebruiksstatistieken of gedragsanalyse.</li>
+  <li>Geen verkoop of doorgifte van persoonsgegevens aan wie dan ook, voor welk doel dan ook.</li>
+  <li>Geen volgen van uw gedrag in andere apps of op websites.</li>
+</ul>
+
+<h2>Kinderen</h2>
+<p>
+  ArcheoCompanion is een professioneel hulpmiddel voor archeologisch veldwerk. De app richt
+  zich niet tot kinderen en is er niet op gemaakt gegevens van kinderen te verzamelen.
+</p>
+
+<h2>Uw rechten</h2>
+<p>
+  Op grond van de AVG hebt u het recht op inzage, verbetering, wissing, beperking van de
+  verwerking en bezwaar, en het recht op overdraagbaarheid van uw gegevens. Omdat uw
+  opgravingsgegevens ons nooit bereiken, oefent u de meeste van die rechten rechtstreeks op uw
+  eigen toestel uit: u hebt het enige exemplaar en kunt het op elk moment aanpassen of wissen.
+</p>
+<p>
+  Voor crashrapporten kunt u uw toestemming op elk moment intrekken in de app. Wilt u reeds
+  verstuurde crashgegevens laten verwijderen, schrijf dan naar
+  <a href="mailto:privacy@jannes.world">privacy@jannes.world</a>. Houd er rekening mee dat
+  crashrapporten geen identificatie bevatten die wij aan u kunnen koppelen, waardoor wij
+  mogelijk de installatie-identificatie van uw toestel nodig hebben om ze terug te vinden.
+</p>
+<p>
+  U hebt ook het recht klacht in te dienen bij de Gegevensbeschermingsautoriteit,
+  Drukpersstraat 35, 1000 Brussel,
+  <a href="https://www.gegevensbeschermingsautoriteit.be">gegevensbeschermingsautoriteit.be</a>.
+</p>
+
+<h2>Wijzigingen aan dit beleid</h2>
+<p>
+  Wijzigt dit beleid, dan verschijnt de nieuwe versie op dit adres met een nieuwe datum
+  bovenaan. Belangrijke wijzigingen in de manier waarop uw gegevens verwerkt worden, worden
+  ook in de app aangekondigd.
+</p>
+
+</body>
+</html>
