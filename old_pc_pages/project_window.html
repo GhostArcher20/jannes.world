@@ -30,6 +30,7 @@
 	            margin: 0px 0px;
 	            border-radius: 0px;
 	            overflow: visible;
+				color: white;
 	        }
 	        pre {
 	            margin: 0 !important;
@@ -181,24 +182,21 @@
 	    
 	    
 	    <script>
+			function updateBorder() {
+				border.style.left = (mouseX - size/2) + 'px';
+				border.style.top = (mouseY - size/2) + 'px';
+			}
 
+			// Initial draw (hole off‑screen)
+			draw();
+			updateBorder();
 
-
-    function updateBorder() {
-        border.style.left = (mouseX - size/2) + 'px';
-        border.style.top = (mouseY - size/2) + 'px';
-    }
-
-    // Initial draw (hole off‑screen)
-    draw();
-    updateBorder();
-
-    document.addEventListener('dblclick', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cut();
-    });
-</script>
+			document.addEventListener('dblclick', (e) => {
+				mouseX = e.clientX;
+				mouseY = e.clientY;
+				cut();
+			});
+		</script>
 	    <script src="load-windows-xp-hud.js"></script>
 	</body>
 </html>
