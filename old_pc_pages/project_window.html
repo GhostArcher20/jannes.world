@@ -78,14 +78,25 @@
 	    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 	
 	    <script>
-	        // Fetch and display the code (your existing logic)
-	        fetch('project_window.html')
-	            .then(response => response.text())
-	            .then(code => {
-	                const codeElement = document.getElementById('code-element');
-	                codeElement.textContent = code;
-	                hljs.highlightElement(codeElement);
-	            });
+	        // 1. Fetch and display the code (with error reporting)
+			const codeElement = document.getElementById('code-element');
+
+			fetch('project_window.html')
+				.then(response => {
+					if (!response.ok) {
+						throw new Error(`HTTP ${response.status}: Could not find project_window.html`);
+					}
+					return response.text();
+				})
+				.then(code => {
+					codeElement.textContent = code;
+					if (typeof hljs !== 'undefined') {
+						hljs.highlightElement(codeElement);
+					}
+				})
+				.catch(err => {
+					codeElement.textContent = `Error loading code:\n${err.message}\n\n(If you opened this via file://, use VS Code Live Server instead.)`;
+				});
 	    </script>
 	
 	    <script>
