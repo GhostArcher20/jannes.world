@@ -141,7 +141,9 @@ data-arrows='{
   			<p>Everything you see is under construction, I have never coded any html and js so this is taking me a while hehe. enjoy looking around though!</p>
   		</details>
   		
-      	<div class="text-box" style="top: 0px; left: 0; max-width: calc(var(--main-content-width) - 300px); backdrop-filter: hue-rotate(300deg);">
+
+  		
+      	<div class="text-box" style="top: 0px; left: 0; backdrop-filter: brightness(50%);">
       		Greetings traveller! My name is Jannes, you have arrived in my little corner of the World Wide Web. 
 			Feel free to take rest from the busy world out there and explore.<br> 
 			You can collect items that help with navigation; Everything here is either made by me or a reference to media 
@@ -165,10 +167,6 @@ data-arrows='{
       	<!-- <div class="text-box" style="top:400px; left:250px; backdrop-filter: grayscarle(100%);"></div> -->
       	
       	
-      	<div class="text-box" style="top: 80px; max-width: 50vw; backdrop-filter: saturate(6);">
-      		Enjoy looking around and if you want you can leave a message in my guestbook or simply in the little chatbox (both in the left sidebar)
-      	</div>
-      	
 		<!-- Example items on the page, only appear on this page, I don't know yet if I want to position them with the div or if I should do it in the css -->
 		<div class="collectible" data-id="key" data-name="Key" data-desc="Opens mysterious doors" style="position: absolute; top: 200px; right: 100px; z-index: 5;">
 		  <img src="../assets/key.png" alt="Key" style="width: 50px; cursor: pointer;">
@@ -184,37 +182,39 @@ data-arrows='{
 		<div class="collectible backpack-item" data-id="backpack" data-name="Backpack" data-desc="Allows you to carry a large amount of items">
 			<img src="../assets/backpack.png" alt="Backpack" style="width: 150px; cursor: pointer;">
 		</div>
-			
-			
+		
 	</div>
+			
+			
+		</div>
     
     <!-- Empty div that will be filled by JavaScript -->
-	<div id="right-sidebar" class="right-sidebar"></div>
+    <div id="right-sidebar" class="right-sidebar"></div>
      
-</div>
-
-<script>
-// tests for sizes of detail drop down menus
-		//	const mainContent = document.querySelector(".main-content");			// main content (not sidebars)
-		//	let width = mainContent.clientWidth  + "px";							// set "width" to the width of the div in px
-		//	document.getElementById("main-content-width").innerHTML = width;
-function updateVariables() {
-	const mainContent = document.querySelector(".main-content");
-	const textBox = document.querySelector(".text-box");
-	const width = mainContent.clientWidth + 'px';
-	const height = mainContent.clientHeight + 'px';
-	const boxWidth = textBox.clientWidth + 'px';
-	
-	document.documentElement.style.setProperty('--main-content-width', width);
-	document.documentElement.style.setProperty('--main-content-height', height);
-	document.documentElement.style.setProperty('--box-width', boxWidth);
-	}
-// Run on page load
-updateVariables();
-// Run whenever the window is resized
-window.addEventListener('resize', updateVariables); // for all the possible events: w3schools.com/jsref/dom_obj_event.asp
-window.addEventListener('toggle', updateVariables); // for when details open, but currently not in use
-</script>
+  </div>
+  
+  <script>
+  // tests for sizes of detail drop down menus
+		  //	const mainContent = document.querySelector(".main-content");			// main content (not sidebars)
+		  //	let width = mainContent.clientWidth  + "px";							// set "width" to the width of the div in px
+		  //	document.getElementById("main-content-width").innerHTML = width;
+	function updateVariables() {
+		const mainContent = document.querySelector(".main-content");
+		const textBox = document.querySelector(".text-box");
+		const width = mainContent.clientWidth + 'px';
+		const height = mainContent.clientHeight + 'px';
+		const boxWidth = textBox.clientWidth + 'px';
+		
+		document.documentElement.style.setProperty('--main-content-width', width);
+		document.documentElement.style.setProperty('--main-content-height', height);
+		document.documentElement.style.setProperty('--box-width', boxWidth);
+		}
+	// Run on page load
+	updateVariables();
+	// Run whenever the window is resized
+	window.addEventListener('resize', updateVariables); // for all the possible events: w3schools.com/jsref/dom_obj_event.asp
+	window.addEventListener('toggle', updateVariables); // for when details open, but currently not in use
+  </script>
   
 
 <script src="stats.js"></script>  
