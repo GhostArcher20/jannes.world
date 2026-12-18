@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Out and About</title>
+    
+    <!-- Add this line to include Marked -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+	<link rel="stylesheet" href="windows_xp_style.css">
+    <style>    
+
+    </style>
+    </head>
+<body>
+<a href="old_pc_hub.html">return to homepage</a>
+	<div class="content-wrapper">
+		<div class="sidebar" data-section="reviews"></div>
+		<div class="content">
+        </div>
+    </div>
+
+
+
+
+
+     <!-- WMP10-style Music Player -->
+	<div class="wmp-player">
+	  <div class="player-controls">
+	    <button class="control-btn prev-btn" aria-label="Previous">⏮</button>
+	    <button class="control-btn play-pause-btn" aria-label="Play/Pause">⏵</button>
+	    <button class="control-btn next-btn" aria-label="Next">⏭</button>
+	    <div class="volume-control">
+	      <button class="control-btn mute-btn" aria-label="Mute">🔊</button>
+	      <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1">
+	    </div>
+	  </div>
+	  <div class="progress-bar">
+	    <div class="progress-fill"></div>
+	    <span class="time-current">0:00</span>
+	    <span class="time-duration">0:00</span>
+	  </div>
+	</div>
+	
+	<audio id="bg-music" preload="metadata">
+	  <source src="music/song1.mp3" type="audio/mpeg">
+	  <source src="music/song1.ogg" type="audio/ogg">
+	  Your browser does not support the audio element.
+	</audio>   
+       
+    <script>
+    // Fetch the .md file and display it
+    fetch('.md')
+        .then(response => response.text())  // Get the text from the file
+        .then(markdown => {
+            // Convert markdown to HTML and put it in the page (target the correct div)
+            document.getElementById('').innerHTML = marked.parse(markdown);
+        });
+	</script>
+	
+	
+	<script src="load-windows-xp-hud.js"></script>
+	<script src="music-player.js"></script>
+	<script src="load-sidebar.js"></script>
+</body>
+</html>
