@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nina ♥ - jannes.world</title>
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="windows_xp_style.css">
+    <script>
+        function showPlaceholder(imgEl, expectedPath) {
+            const frame = imgEl.parentElement;
+            if (!frame) return;
+            frame.innerHTML = `
+                <div class="photo-placeholder">
+                    <span class="ph-icon">📷</span>
+                    Drop photo at<br><code>${expectedPath}</code>
+                </div>
+            `;
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 70px 0; /* space for XP taskbar */
+            min-height: 100vh;
+            font-family: 'Tahoma', 'Segoe UI', Verdana, sans-serif;
+            color: #1f1f1f;
+            background-color: #245edb;
+            background-image:
+                linear-gradient(180deg, rgba(25, 45, 95, 0.35) 0%, rgba(70, 35, 80, 0.35) 100%),
+                url('../assets/flowerfield.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Override windows_xp_style.css global `span { display: none; }` inside our page & player */
+        .page-container span,
+        .wmp-player span,
+        .lightbox span {
+            display: inline;
+            background: transparent;
+            border: none;
+            padding: 0;
+            margin: 0;
+            color: inherit;
+            font-family: inherit;
+            font-size: inherit;
+            white-space: normal;
+        }
+
+        /* Main layout container */
+        .page-container {
+            max-width: 860px;
+            margin: 28px auto 40px auto;
+            padding: 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================== WINDOWS XP WINDOW CHROME ==================== */
+        .xp-window {
+            background: #ece9d8;
+            border: 3px solid #0054e3;
+            border-radius: 8px 8px 4px 4px;
+            box-shadow:
+                0 8px 24px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            overflow: hidden;
+        }
+
+        .xp-titlebar {
+            background: linear-gradient(
+                180deg,
+                #0997ff 0%,
+                #0053ee 8%,
+                #0050ee 40%,
+                #06f 88%,
+                #06f 93%,
+                #005bff 95%,
+                #003dd7 100%
+            );
+            color: #ffffff;
+            padding: 6px 8px 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 13px;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.65);
+            user-select: none;
+        }
+
+        .xp-titlebar-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .xp-titlebar-left img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+        .xp-title-buttons {
+            display: flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .xp-title-btn {
+            width: 21px;
+            height: 21px;
+            border: 1px solid #ffffff;
+            border-radius: 3px;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 18px;
+            text-align: center;
+            background: linear-gradient(180deg, #3c8eff 0%, #1c65e5 55%, #1655c9 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .xp-title-btn.close-btn {
+            background: linear-gradient(180deg, #f27b63 0%, #d94326 55%, #b82912 100%);
+        }
+
+        .xp-menubar {
+            background: #f5f3e6;
+            border-bottom: 1px solid #d4d0c8;
+            padding: 3px 10px;
+            font-size: 11px;
+            color: #333;
+            display: flex;
+            gap: 14px;
+        }
+
+        .xp-window-body {
+            padding: 20px 22px;
+        }
+
+        /* ==================== WELCOME HEADER ==================== */
+        .hero-box {
+            background: #ffffff;
+            border: 2px inset #d4d0c8;
+            padding: 22px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-decor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .hero-decor img {
+            height: 30px;
+            width: auto;
+        }
+
+        .hero-box h1 {
+            margin: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 32px;
+            color: #7c2358;
+            text-shadow: 1px 1px 0 #f4d9ea;
+        }
+
+        .hero-subtitle {
+            margin: 10px auto 0 auto;
+            max-width: 560px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #3a3a3a;
+        }
+
+        .music-hint {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: #ffffe1;
+            border: 1px solid #808080;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #222;
+            cursor: pointer;
+            box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .music-hint.playing {
+            background: #e6f4ea;
+            border-color: #2e7d32;
+            color: #1b5e20;
+        }
+
+        /* ==================== SHARED LIST SECTION ==================== */
+        .shared-list-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: #ffffff;
+            border: 2px inset #d4d0c8;
+            padding: 18px 20px;
+            flex-wrap: wrap;
+        }
+
+        .shared-list-info {
+            flex: 1 1 260px;
+        }
+
+        .shared-list-info h2 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+            color: #003399;
+        }
+
+        .shared-list-info p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .xp-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d6d0c0 100%);
+            border: 1px solid #003c74;
+            border-radius: 4px;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+                0 2px 3px rgba(0, 0, 0, 0.2);
+            color: #002a5c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.08s ease, background 0.15s ease;
+        }
+
+        .xp-action-btn:hover {
+            background: linear-gradient(180deg, #fffdf4 0%, #f5ebd1 85%, #e6d7b0 100%);
+            border-color: #0054e3;
+        }
+
+        .xp-action-btn:active {
+            transform: translateY(1px);
+            background: linear-gradient(180deg, #dcd8c8 0%, #ece9d8 100%);
+        }
+
+        /* ==================== PHOTOS OF US GALLERY ==================== */
+        .gallery-intro {
+            margin: 0 0 16px 0;
+            font-size: 13px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .photo-card {
+            background: #ffffff;
+            border: 1px solid #b5b0a0;
+            padding: 10px 10px 14px 10px;
+            box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.18);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-3px) rotate(-0.6deg);
+            box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #f3eff7;
+            border: 1px solid #d9d5c9;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            padding: 14px;
+            color: #7c5c72;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .photo-placeholder .ph-icon {
+            display: block;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 12.5px;
+            color: #2b2b2b;
+            text-align: center;
+            font-family: 'Georgia', serif;
+        }
+
+        .photo-date {
+            margin-top: 3px;
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+        }
+
+        /* ==================== LIGHTBOX ==================== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            background: #ece9d8;
+            border: 3px solid #0054e3;
+            border-radius: 8px 8px 4px 4px;
+            max-width: 92vw;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-img-wrap {
+            padding: 12px;
+            background: #1b1b1b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .lightbox-img-wrap img {
+            max-width: 84vw;
+            max-height: 68vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-caption {
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 13px;
+            color: #222;
+            font-family: 'Georgia', serif;
+        }
+
+        /* ==================== WMP10 PLAYER TWEAKS ==================== */
+        .wmp-player {
+            position: fixed;
+            bottom: 48px;
+            right: 14px;
+            top: auto;
+            left: auto;
+            width: 300px;
+            z-index: 150;
+            cursor: grab;
+        }
+
+        .wmp-track-title {
+            color: #d8ecff;
+            font-size: 11px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-shadow: 1px 1px 0 #0a1a2a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wmp-player .time-current,
+        .wmp-player .time-duration {
+            position: absolute;
+            top: -1px;
+            font-size: 9px;
+            color: #ffffff;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        /* ==================== MOBILE RESPONSIVE ==================== */
+        @media (max-width: 640px) {
+            body {
+                padding-bottom: 130px; /* space for WMP + taskbar */
+            }
+
+            .page-container {
+                margin-top: 14px;
+                padding: 0 10px;
+                gap: 16px;
+            }
+
+            .xp-window-body {
+                padding: 14px;
+            }
+
+            .hero-box h1 {
+                font-size: 26px;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+                gap: 12px;
+            }
+
+            .wmp-player {
+                left: 10px;
+                right: 10px;
+                bottom: 46px;
+                width: auto;
+            }
+
+            .minimize-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+
+        <!-- ==================== 1. WELCOME WINDOW ==================== -->
+        <section class="xp-window">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <img src="../assets/sparkle.gif" alt="">
+                    <span>For_Nina.exe</span>
+                </div>
+                <div class="xp-title-buttons" aria-hidden="true">
+                    <div class="xp-title-btn">_</div>
+                    <div class="xp-title-btn">□</div>
+                    <div class="xp-title-btn close-btn">×</div>
+                </div>
+            </div>
+            <div class="xp-window-body">
+                <div class="hero-box">
+                    <div class="hero-decor">
+                        <img src="../assets/purpleroses.gif" alt="roses">
+                        <h1>Hi Nina ♥</h1>
+                        <img src="../assets/purpleroses.gif" alt="roses">
+                    </div>
+                    <p class="hero-subtitle">
+                        Welcome to our little corner of the internet. Tap the sticker whenever you want to check our list, look through our photos, or just listen to some music.
+                    </p>
+                    <button type="button" class="music-hint" id="music-hint">
+                        🎵 Tap to play <strong>Los Incas</strong>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. SHARED LIST WINDOW ==================== -->
+        <section class="xp-window">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <img src="../assets/blog_hub.png" alt="">
+                    <span>Our_Shared_List.xls - Spreadsheet</span>
+                </div>
+                <div class="xp-title-buttons" aria-hidden="true">
+                    <div class="xp-title-btn">_</div>
+                    <div class="xp-title-btn">□</div>
+                    <div class="xp-title-btn close-btn">×</div>
+                </div>
+            </div>
+            <div class="xp-menubar">
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+                <span>Favorites</span>
+            </div>
+            <div class="xp-window-body">
+                <div class="shared-list-card">
+                    <div class="shared-list-info">
+                        <h2>Our Shared List</h2>
+                        <p>
+                            All our ideas, plans, movies, places, and things to do together in one Google Sheet.
+                        </p>
+                    </div>
+                    <a
+                        class="xp-action-btn"
+                        href="https://docs.google.com/spreadsheets/d/1N8egZAFHdEMYjHI5NziTJjnkKi48MuTIBhjNQE0QtF8/edit?usp=sharing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        📋 Open Shared List ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. PHOTOS OF US WINDOW ==================== -->
+        <section class="xp-window">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <img src="../assets/mag-daisy.png" alt="">
+                    <span>C:\My Pictures\Us</span>
+                </div>
+                <div class="xp-title-buttons" aria-hidden="true">
+                    <div class="xp-title-btn">_</div>
+                    <div class="xp-title-btn">□</div>
+                    <div class="xp-title-btn close-btn">×</div>
+                </div>
+            </div>
+            <div class="xp-menubar">
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+                <span>Slideshow</span>
+            </div>
+            <div class="xp-window-body">
+                <div class="gallery-intro">
+                    <span>Photos of us — tap any photo to view it bigger.</span>
+                    <img src="../assets/flowersvertical.gif" alt="" style="height: 22px; transform: rotate(90deg);">
+                </div>
+
+                <!--
+                    HOW TO ADD YOUR PHOTOS:
+                    1. Put your photos in:  assets/nina/  (for example: photo1.jpg, photo2.jpg, ...)
+                    2. Update the `src`, `caption`, and `date` in each `.photo-card` below (or duplicate a card to add more).
+                -->
+                <div class="photo-grid" id="photo-grid">
+                    <figure class="photo-card" style="margin: 0;">
+                        <div class="photo-frame">
+                            <img src="../assets/nina/photo1.jpg" alt="Photo 1 of us" onerror="showPlaceholder(this, 'assets/nina/photo1.jpg')">
+                        </div>
+                        <figcaption class="photo-caption">Memory #1</figcaption>
+                        <div class="photo-date">Add date here</div>
+                    </figure>
+
+                    <figure class="photo-card" style="margin: 0;">
+                        <div class="photo-frame">
+                            <img src="../assets/nina/photo2.jpg" alt="Photo 2 of us" onerror="showPlaceholder(this, 'assets/nina/photo2.jpg')">
+                        </div>
+                        <figcaption class="photo-caption">Memory #2</figcaption>
+                        <div class="photo-date">Add date here</div>
+                    </figure>
+
+                    <figure class="photo-card" style="margin: 0;">
+                        <div class="photo-frame">
+                            <img src="../assets/nina/photo3.jpg" alt="Photo 3 of us" onerror="showPlaceholder(this, 'assets/nina/photo3.jpg')">
+                        </div>
+                        <figcaption class="photo-caption">Memory #3</figcaption>
+                        <div class="photo-date">Add date here</div>
+                    </figure>
+
+                    <figure class="photo-card" style="margin: 0;">
+                        <div class="photo-frame">
+                            <img src="../assets/nina/photo4.jpg" alt="Photo 4 of us" onerror="showPlaceholder(this, 'assets/nina/photo4.jpg')">
+                        </div>
+                        <figcaption class="photo-caption">Memory #4</figcaption>
+                        <div class="photo-date">Add date here</div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== PHOTO LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <div class="lightbox-inner">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <span>Windows Picture and Fax Viewer</span>
+                </div>
+                <div class="xp-title-buttons">
+                    <div class="xp-title-btn close-btn" id="lightbox-close" style="cursor: pointer;">×</div>
+                </div>
+            </div>
+            <div class="lightbox-img-wrap">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- ==================== WMP10-STYLE MUSIC PLAYER ==================== -->
+    <div class="wmp-player">
+        <div class="wmp-track-title">
+            <span>♪ Now Playing: Los Incas</span>
+            <span>WMP 10</span>
+        </div>
+        <div class="player-controls">
+            <button class="control-btn prev-btn" aria-label="Previous">⏮</button>
+            <button class="control-btn play-pause-btn" aria-label="Play/Pause">⏵</button>
+            <button class="control-btn next-btn" aria-label="Next">⏭</button>
+            <div class="volume-control">
+                <button class="control-btn mute-btn" aria-label="Mute">🔊</button>
+                <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0.8">
+            </div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+            <span class="time-current">0:00</span>
+            <span class="time-duration">0:00</span>
+        </div>
+    </div>
+
+    <!-- Audio element used by music-player.js -->
+    <audio id="bg-music" preload="metadata" loop></audio>
+
+    <!-- Playlist definition (JSON) read by music-player.js -->
+    <script type="application/json" id="playlist-json">
+    [
+        "../music/los_incas.mp3"
+    ]
+    </script>
+
+    <!-- Existing site scripts -->
+    <script src="load-windows-xp-hud.js"></script>
+    <script src="music-player.js"></script>
+
+    <!-- Autoplay attempt + tap-anywhere fallback + lightbox -->
+    <script>
+        (function () {
+            const bgAudio = document.getElementById('bg-music');
+            const ppBtn = document.querySelector('.play-pause-btn');
+            const hintBtn = document.getElementById('music-hint');
+
+            if (bgAudio) {
+                bgAudio.volume = 0.8;
+
+                function syncMusicUI() {
+                    if (!bgAudio.paused) {
+                        if (ppBtn) ppBtn.textContent = '⏸';
+                        if (hintBtn) {
+                            hintBtn.classList.add('playing');
+                            hintBtn.innerHTML = '🎵 Now playing: <strong>Los Incas</strong>';
+                        }
+                    } else {
+                        if (ppBtn) ppBtn.textContent = '⏵';
+                        if (hintBtn) {
+                            hintBtn.classList.remove('playing');
+                            hintBtn.innerHTML = '🎵 Tap to play <strong>Los Incas</strong>';
+                        }
+                    }
+                }
+
+                bgAudio.addEventListener('play', syncMusicUI);
+                bgAudio.addEventListener('pause', syncMusicUI);
+
+                function startMusic() {
+                    return bgAudio.play().then(syncMusicUI);
+                }
+
+                // Try to autoplay immediately; if blocked (common on iPhone/Chrome), start on first tap
+                startMusic().catch(() => {
+                    const unlock = (e) => {
+                        if (e.target.closest('#music-hint') || e.target.closest('.wmp-player')) return;
+                        startMusic().catch(() => {});
+                        document.removeEventListener('pointerdown', unlock);
+                    };
+                    document.addEventListener('pointerdown', unlock);
+                });
+
+                if (hintBtn) {
+                    hintBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (bgAudio.paused) {
+                            startMusic().catch(() => {});
+                        } else {
+                            bgAudio.pause();
+                        }
+                    });
+                }
+            }
+
+            // Lightbox for photos
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.photo-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const img = card.querySelector('.photo-frame img');
+                    if (!img) return; // placeholder slot
+                    const caption = card.querySelector('.photo-caption')?.textContent || '';
+                    const date = card.querySelector('.photo-date')?.textContent || '';
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    lightboxCaption.textContent = date ? `${caption} — ${date}` : caption;
+                    lightbox.classList.add('open');
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+            }
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>
