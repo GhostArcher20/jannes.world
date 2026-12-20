@@ -7,14 +7,10 @@
     <link rel="icon" href="../assets/favicon.ico">
     <link rel="stylesheet" href="windows_xp_style.css">
     <script>
-        function showPlaceholder(imgEl, expectedPath) {
+        function showPlaceholder(imgEl) {
             const frame = imgEl.parentElement;
             if (!frame) return;
-            frame.innerHTML = `
-                <div class="photo-placeholder">
-                    oops
-                </div>
-            `;
+            frame.innerHTML = `<div class="photo-placeholder">oops</div>`;
         }
     </script>
     <style>
@@ -37,10 +33,8 @@
             background-attachment: fixed;
         }
 
-        /* Override windows_xp_style.css global `span { display: none; }` inside our page & player */
-        .page-container span,
-        .wmp-player span,
-        .lightbox span {
+        /* Override windows_xp_style.css global `span { display: none; }` inside our page */
+        .page-container span {
             display: inline;
             background: transparent;
             border: none;
@@ -112,26 +106,15 @@
 
         .xp-title-buttons {
             display: flex;
-            gap: 3px;
+            align-items: center;
+            gap: 2px;
             flex-shrink: 0;
         }
 
-        .xp-title-btn {
-            width: 21px;
+        .xp-title-buttons img {
             height: 21px;
-            border: 1px solid #ffffff;
-            border-radius: 3px;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: bold;
-            line-height: 18px;
-            text-align: center;
-            background: linear-gradient(180deg, #3c8eff 0%, #1c65e5 55%, #1655c9 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-        }
-
-        .xp-title-btn.close-btn {
-            background: linear-gradient(180deg, #f27b63 0%, #d94326 55%, #b82912 100%);
+            width: auto;
+            display: block;
         }
 
         .xp-menubar {
@@ -224,16 +207,9 @@
         }
 
         .shared-list-info h2 {
-            margin: 0 0 6px 0;
+            margin: 0;
             font-size: 18px;
             color: #003399;
-        }
-
-        .shared-list-info p {
-            margin: 0;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #444;
         }
 
         .xp-action-btn {
@@ -266,17 +242,6 @@
         }
 
         /* ==================== PHOTOS OF US GALLERY ==================== */
-        .gallery-intro {
-            margin: 0 0 16px 0;
-            font-size: 13px;
-            color: #444;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
         .photo-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -292,6 +257,7 @@
             cursor: pointer;
             display: flex;
             flex-direction: column;
+            margin: 0;
         }
 
         .photo-card:hover {
@@ -326,12 +292,6 @@
             line-height: 1.4;
         }
 
-        .photo-placeholder .ph-icon {
-            display: block;
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-
         .photo-caption {
             margin-top: 10px;
             font-size: 12.5px;
@@ -354,6 +314,7 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.82);
             z-index: 2000;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 20px;
@@ -361,18 +322,6 @@
 
         .lightbox.open {
             display: flex;
-        }
-
-        .lightbox-inner {
-            background: #ece9d8;
-            border: 3px solid #0054e3;
-            border-radius: 8px 8px 4px 4px;
-            max-width: 92vw;
-            max-height: 88vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
         }
 
         .lightbox-img-wrap {
@@ -395,52 +344,14 @@
             padding: 10px 14px;
             text-align: center;
             font-size: 13px;
-            color: #222;
-            font-family: 'Georgia', serif;
-        }
-
-        /* ==================== WMP10 PLAYER TWEAKS ==================== */
-        .wmp-player {
-            position: fixed;
-            bottom: 48px;
-            right: 14px;
-            top: auto;
-            left: auto;
-            width: 300px;
-            z-index: 150;
-            cursor: grab;
-        }
-
-        .wmp-track-title {
-            color: #d8ecff;
-            font-size: 11px;
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            text-shadow: 1px 1px 0 #0a1a2a;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wmp-player .time-current,
-        .wmp-player .time-duration {
-            position: absolute;
-            top: -1px;
-            font-size: 9px;
             color: #ffffff;
-            text-shadow: 1px 1px 0 #000;
+            font-family: 'Georgia', serif;
         }
 
         /* ==================== MOBILE RESPONSIVE ==================== */
         @media (max-width: 640px) {
-            body {
-                padding-bottom: 130px; /* space for WMP + taskbar */
-            }
-
             .page-container {
-                margin-top: 14px;
+                margin-top: 80px;
                 padding: 0 10px;
                 gap: 16px;
             }
@@ -458,13 +369,6 @@
                 gap: 12px;
             }
 
-            .wmp-player {
-                left: 10px;
-                right: 10px;
-                bottom: 46px;
-                width: auto;
-            }
-
             .minimize-menu {
                 display: none;
             }
@@ -479,13 +383,10 @@
         <section class="xp-window">
             <div class="xp-titlebar">
                 <div class="xp-titlebar-left">
-                    <img src="../assets/sparkle.gif" alt="">
                     <span>Voor_Nina.exe</span>
                 </div>
                 <div class="xp-title-buttons" aria-hidden="true">
-                    <div class="xp-title-btn">_</div>
-                    <div class="xp-title-btn">□</div>
-                    <div class="xp-title-btn close-btn">×</div>
+                    <img src="../assets/xp_upper_right_minimize.png" alt="">
                 </div>
             </div>
             <div class="xp-window-body">
@@ -498,12 +399,12 @@
                     <p class="hero-subtitle">
                         Normaal gezien heb je dit enkel gevonden door de nfc sticker;
                         hopelijk kreeg je de 3 CD's, het boek en je kaartje al en vind je het leuk.
-                        Ik wilde een klein plekje maken op mijn website waar ik ons lijstje en 
+                        Ik wilde een klein plekje maken op mijn website waar ik ons lijstje en
                         toekomstige dingen op kan bewaren.
                         Normaal gezien werkt deze pagina ook op je gsm, maar ik heb het enkel met de mijne getest.
                     </p>
                     <button type="button" class="music-hint" id="music-hint">
-                        🎵 Tik om <strong>Los Incas</strong> af te spelen
+                        🎵 Click om <strong>Los Incas</strong> af te spelen
                     </button>
                 </div>
             </div>
@@ -516,9 +417,7 @@
                     <span>Onze_Gedeelde_Lijst.xls</span>
                 </div>
                 <div class="xp-title-buttons" aria-hidden="true">
-                    <div class="xp-title-btn">_</div>
-                    <div class="xp-title-btn">□</div>
-                    <div class="xp-title-btn close-btn">×</div>
+                    <img src="../assets/xp_upper_right_minimize.png" alt="">
                 </div>
             </div>
             <div class="xp-menubar">
@@ -547,59 +446,52 @@
         <section class="xp-window">
             <div class="xp-titlebar">
                 <div class="xp-titlebar-left">
-                    <img src="../assets/mag-daisy.png" alt="">
-                    <span>C:\Mijn afbeeldingen\Wij</span>
+                    <span>C:\afbeeldingen\Wij</span>
                 </div>
                 <div class="xp-title-buttons" aria-hidden="true">
-                    <div class="xp-title-btn">_</div>
-                    <div class="xp-title-btn">□</div>
-                    <div class="xp-title-btn close-btn">×</div>
+                    <img src="../assets/xp_upper_right_minimize.png" alt="">
                 </div>
             </div>
             <div class="xp-menubar">
-                <span>Bestand</span>
-                <span>Bewerken</span>
-                <span>Beeld</span>
-                <span>Diavoorstelling</span>
+                <span>Ik</span>
+                <span>hou</span>
+                <span>van</span>
+                <span>jou!</span>
             </div>
             <div class="xp-window-body">
-                <div class="gallery-intro">
-                    <img src="../assets/flowersvertical.gif" alt="" style="height: 22px; transform: rotate(90deg);">
-                </div>
-
                 <!--
                     ZO VOEG JE FOTO'S TOE:
                     1. Zet je foto's in:  assets/nina/  (bijvoorbeeld: photo1.jpg, photo2.jpg, ...)
                     2. Pas `src`, het onderschrift en de datum aan in elke `.photo-card` hieronder (of kopieer een kaart om er meer toe te voegen).
                 -->
-                <div class="photo-grid" id="photo-grid">
-                    <figure class="photo-card" style="margin: 0;">
+                <div class="photo-grid">
+                    <figure class="photo-card">
                         <div class="photo-frame">
-                            <img src="../assets/nina/photo1.jpg" alt="Foto 1 van ons" onerror="showPlaceholder(this, 'assets/nina/photo1.jpg')">
+                            <img src="../assets/nina/photo1.jpg" alt="Foto 1 van ons" onerror="showPlaceholder(this)">
                         </div>
                         <figcaption class="photo-caption">cute as hell</figcaption>
                         <div class="photo-date">21/11/2026</div>
                     </figure>
 
-                    <figure class="photo-card" style="margin: 0;">
+                    <figure class="photo-card">
                         <div class="photo-frame">
-                            <img src="../assets/nina/photo2.jpg" alt="Foto 2 van ons" onerror="showPlaceholder(this, 'assets/nina/photo2.jpg')">
+                            <img src="../assets/nina/photo2.jpg" alt="Foto 2 van ons" onerror="showPlaceholder(this)">
                         </div>
                         <figcaption class="photo-caption">:D</figcaption>
                         <div class="photo-date">22/11/2026</div>
                     </figure>
 
-                    <figure class="photo-card" style="margin: 0;">
+                    <figure class="photo-card">
                         <div class="photo-frame">
-                            <img src="../assets/nina/photo3.jpg" alt="Foto 3 van ons" onerror="showPlaceholder(this, 'assets/nina/photo3.jpg')">
+                            <img src="../assets/nina/photo3.jpg" alt="Foto 3 van ons" onerror="showPlaceholder(this)">
                         </div>
                         <figcaption class="photo-caption">chill train</figcaption>
                         <div class="photo-date">31/10/2026</div>
                     </figure>
 
-                    <figure class="photo-card" style="margin: 0;">
+                    <figure class="photo-card">
                         <div class="photo-frame">
-                            <img src="../assets/nina/photo4.jpg" alt="Foto 4 van ons" onerror="showPlaceholder(this, 'assets/nina/photo4.jpg')">
+                            <img src="../assets/nina/photo4.jpg" alt="Foto 4 van ons" onerror="showPlaceholder(this)">
                         </div>
                         <figcaption class="photo-caption">Sushi!</figcaption>
                         <div class="photo-date">26/10/2026</div>
@@ -612,35 +504,21 @@
 
     <!-- ==================== PHOTO LIGHTBOX ==================== -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoweergave">
-        <div class="lightbox-inner">
-            <div class="xp-titlebar">
-                <div class="xp-titlebar-left">
-                    <span>Windows-viewer voor afbeeldingen en faxen</span>
-                </div>
-                <div class="xp-title-buttons">
-                    <div class="xp-title-btn close-btn" id="lightbox-close" style="cursor: pointer;">×</div>
-                </div>
-            </div>
-            <div class="lightbox-img-wrap">
-                <img id="lightbox-img" src="" alt="">
-            </div>
-            <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-img-wrap">
+            <img id="lightbox-img" src="" alt="">
         </div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
 
     <!-- ==================== WMP10-STYLE MUSIC PLAYER ==================== -->
     <div class="wmp-player">
-        <div class="wmp-track-title">
-            <span>♪ Nu aan het spelen: Los Incas</span>
-            <span>WMP 10</span>
-        </div>
         <div class="player-controls">
-            <button class="control-btn prev-btn" aria-label="Vorige">⏮</button>
-            <button class="control-btn play-pause-btn" aria-label="Afspelen/Pauzeren">⏵</button>
-            <button class="control-btn next-btn" aria-label="Volgende">⏭</button>
+            <button class="control-btn prev-btn" aria-label="Previous">⏮</button>
+            <button class="control-btn play-pause-btn" aria-label="Play/Pause">⏵</button>
+            <button class="control-btn next-btn" aria-label="Next">⏭</button>
             <div class="volume-control">
-                <button class="control-btn mute-btn" aria-label="Dempen">🔊</button>
-                <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="0.8">
+                <button class="control-btn mute-btn" aria-label="Mute">🔊</button>
+                <input type="range" class="volume-slider" min="0" max="1" step="0.01" value="1">
             </div>
         </div>
         <div class="progress-bar">
@@ -664,7 +542,7 @@
     <script src="load-windows-xp-hud.js"></script>
     <script src="music-player.js"></script>
 
-    <!-- Autoplay attempt + tap-anywhere fallback + lightbox -->
+    <!-- Music hint button + lightbox -->
     <script>
         (function () {
             const bgAudio = document.getElementById('bg-music');
@@ -693,25 +571,10 @@
                 bgAudio.addEventListener('play', syncMusicUI);
                 bgAudio.addEventListener('pause', syncMusicUI);
 
-                function startMusic() {
-                    return bgAudio.play().then(syncMusicUI);
-                }
-
-                // Try to autoplay immediately; if blocked (common on iPhone/Chrome), start on first tap
-                startMusic().catch(() => {
-                    const unlock = (e) => {
-                        if (e.target.closest('#music-hint') || e.target.closest('.wmp-player')) return;
-                        startMusic().catch(() => {});
-                        document.removeEventListener('pointerdown', unlock);
-                    };
-                    document.addEventListener('pointerdown', unlock);
-                });
-
                 if (hintBtn) {
-                    hintBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
+                    hintBtn.addEventListener('click', () => {
                         if (bgAudio.paused) {
-                            startMusic().catch(() => {});
+                            bgAudio.play().then(syncMusicUI).catch(() => {});
                         } else {
                             bgAudio.pause();
                         }
@@ -723,12 +586,11 @@
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxCaption = document.getElementById('lightbox-caption');
-            const lightboxClose = document.getElementById('lightbox-close');
 
             document.querySelectorAll('.photo-card').forEach((card) => {
                 card.addEventListener('click', () => {
                     const img = card.querySelector('.photo-frame img');
-                    if (!img) return; // placeholder slot
+                    if (!img) return;
                     const caption = card.querySelector('.photo-caption')?.textContent || '';
                     const date = card.querySelector('.photo-date')?.textContent || '';
                     lightboxImg.src = img.src;
@@ -742,7 +604,6 @@
                 lightbox.classList.remove('open');
             }
 
-            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
             if (lightbox) {
                 lightbox.addEventListener('click', (e) => {
                     if (e.target === lightbox) closeLightbox();
